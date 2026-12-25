@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.json" />
     <title>SporTakipApp</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2" />
 </head>
 
 <body>
@@ -150,24 +150,24 @@
                 </div>
                 <div id="weight-history" class="weight-history"></div>
             </div>
-        </section>
 
-        <!-- VERİ YEDEKLEME -->
-        <div class="card">
-            <div class="card-head">
-                <h3>Veri Yedekleme</h3>
-                <span class="badge-pill outline">JSON</span>
+            <!-- VERİ YEDEKLEME -->
+            <div class="card">
+                <div class="card-head">
+                    <h3>Veri Yedekleme</h3>
+                    <span class="badge-pill outline">JSON</span>
+                </div>
+                <p class="muted-small" style="margin:8px 0 12px;">Tüm kayıtlarını telefonuna indir veya eski bir yedeği
+                    geri yükle.</p>
+                <div class="inline-actions" style="width:100%;">
+                    <button class="btn-secondary" style="flex:1;" onclick="exportBackup()">Yedek İndir</button>
+                    <label class="btn-secondary" style="flex:1; text-align:center; cursor:pointer;">
+                        Yedek Yükle
+                        <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+                    </label>
+                </div>
             </div>
-            <p class="muted-small" style="margin:8px 0 12px;">Tüm kayıtlarını telefonuna indir veya eski bir yedeği geri
-                yükle.</p>
-            <div class="inline-actions" style="width:100%;">
-                <button class="btn-secondary" style="flex:1;" onclick="exportBackup()">Yedek İndir</button>
-                <label class="btn-secondary" style="flex:1; text-align:center; cursor:pointer;">
-                    Yedek Yükle
-                    <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
-                </label>
-            </div>
-        </div>
+        </section>
 
         <!-- 2. ANTRENMAN -->
         <section id="tab-workout" class="tab-content">
