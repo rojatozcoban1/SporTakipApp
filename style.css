@@ -808,3 +808,146 @@ input[type="number"]:focus {
 .nav-btn.active {
     color: var(--text);
 }
+
+/* Akıllı Koç (Monokrom Floating Asistan) */
+.coach-fab {
+    position: fixed;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-text);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 30;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.coach-fab svg {
+    width: 21px;
+    height: 21px;
+}
+
+.coach-drawer {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    max-width: 496px;
+    margin: 0 auto;
+    height: 62vh;
+    max-height: 460px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 40;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.coach-drawer.open {
+    display: flex;
+    animation: fadeUp 0.18s ease;
+}
+
+.coach-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-alt);
+}
+
+.coach-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+}
+
+.coach-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.coach-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.coach-msg {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    white-space: pre-line;
+}
+
+.coach-msg.bot {
+    align-self: flex-start;
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.coach-msg.user {
+    align-self: flex-end;
+    background: var(--primary);
+    color: var(--primary-text);
+}
+
+.coach-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+}
+
+.coach-chips button {
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+    border-radius: 99px;
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.coach-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.coach-input-row input[type="text"] {
+    flex: 1;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.coach-send {
+    width: auto;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+}

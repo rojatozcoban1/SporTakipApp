@@ -665,3 +665,96 @@ function importBackup(event) {
     };
     reader.readAsText(file);
 }
+// Akıllı Koç (Cihaz İçi Kural Tabanlı Asistan)
+let coachInitialized = false;
+
+function toggleCoach() {
+    const drawer = document.getElementById("coach-drawer");
+    const isOpen = drawer.classList.toggle("open");
+    drawer.setAttribute("aria-hidden", !isOpen);
+
+    if (isOpen && !coachInitialized) {
+        coachInitialized = true;
+        addCoachMessage("Selam! Ben SporTakip Koç. Bugünkü programın, kalori durumun, kilo değişimin veya herhangi bir aletin yapılışı hakkında sorabilirsin.", "bot");
+    }
+}
+
+function addCoachMessage(text, sender) {
+    const box = document.getElementById("coach-messages");
+    const div = document.createElement("div");
+    div.className = `coach-msg ${sender}`;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+}
+
+function askCoachQuick(text) {
+    addCoachMessage(text, "user");
+    setTimeout(() => addCoachMessage(generateCoachReply(text), "bot"), 180);
+}
+
+function handleCoachSubmit(e) {
+    e.preventDefault();
+    const input = document.getElementById("coach-input");
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    addCoachMessage(text, "user");
+    setTimeout(() => addCoachMessage(generateCoachReply(text), "bot"), 180);
+}
+
+function generateCoachReply(raw) {
+    const q = raw.toLocaleLowerCase("tr-TR");
+    const todayPlan = SCHEDULE.find((d) => d.date === TODAY) || SCHEDULE[0];
+    const allExercises = [...WORKOUTS.upper, ...WORKOUTS.lower];
+
+    // 1. Alet / hareket sorgusu
+    const matchedEx = allExercises.find((ex) => q.includes(ex.name.toLocaleLowerCase("tr-TR")) || q.includes(ex.id.replace("_", " ")));
+    if (matchedEx) {
+        const savedW = localStorage.getItem(`weight_${matchedEx.id}`);
+        return `${matchedEx.name} (${matchedEx.muscle})\n• Hedef: ${matchedEx.target}\n• Başlangıç: ${matchedEx.startWeight}${savedW ? ` (Senin kaydın: ${savedW} kg)` : ""}\n• Yapılış: ${matchedEx.howTo}`;
+    }
+
+    // 2. Bugünkü program
+    if (q.includes("bugün") || q.includes("program") || q.includes("ne var") || q.includes("ne yap")) {
+        if (todayPlan.type === "upper" || todayPlan.type === "lower") {
+            return `Bugün (${todayPlan.label}): ${todayPlan.title}\n• Odak: ${todayPlan.focus}\n• Kardiyo: ${todayPlan.cardioMin} dk eğimli yürüyüş (${todayPlan.cardioInc})\n\nAntrenman sekmesinden adım adım işaretleyebilirsin.`;
+        }
+        if (todayPlan.type === "active") {
+            return `Bugün (${todayPlan.label}): Aktif Dinlenme\n• ${todayPlan.walkMin} dk tempolu yürüyüş + 10 dk esneme yeterli.`;
+        }
+        return `Bugün (${todayPlan.label}): Dinlenme Günü. Bol su iç ve kaslarının toparlanması için iyi uyu.`;
+    }
+
+    // 3. Kalori / durum / seri
+    if (q.includes("durum") || q.includes("kalori") || q.includes("kcal") || q.includes("adım") || q.includes("seri")) {
+        const total = document.getElementById("total-kcal")?.textContent || "0";
+        const steps = parseInt(localStorage.getItem(`steps_${TODAY}`) || "0", 10);
+        const streak = calcStreak();
+        const kalan = Math.max(0, DAILY_KCAL_GOAL - parseInt(total, 10));
+        return `Bugünkü durumun:\n• Yakılan kalori: ${total} kcal (hedefe ${kalan} kcal kaldı)\n• Adım: ${steps.toLocaleString("tr-TR")}\n• Seri: ${streak} gün\n${kalan === 0 ? "Günlük hedefi tamamladın, harika!" : "Biraz yürüyüş veya kalan adımlarla hedefe kolayca ulaşırsın."}`;
+    }
+
+    // 4. Kilo analizi
+    if (q.includes("kilo") || q.includes("tartı") || q.includes("zayıfla")) {
+        const logs = JSON.parse(localStorage.getItem("weight_logs") || "[]");
+        if (logs.length === 0) {
+            return "Henüz kilo kaydın yok. Ana ekrandaki Kilo Takibi kartından güncel kilonu girersen kalori hesabını ve gelişimini buna göre takip edebilirim.";
+        }
+        if (logs.length === 1) {
+            return `İlk kaydın ${logs[0].weight} kg (${logs[0].date}). Bir sonraki tartı kaydında değişimi senin için karşılaştıracağım.`;
+        }
+        const latest = parseFloat(logs[0].weight);
+        const first = parseFloat(logs[logs.length - 1].weight);
+        const diff = (latest - first).toFixed(1);
+        return `Kilo özetin:\n• İlk kayıt: ${first} kg\n• Son kayıt: ${latest} kg\n• Fark: ${diff > 0 ? "+" : ""}${diff} kg`;
+    }
+
+    // 5. Dinlenme / su / beslenme ipuçları
+    if (q.includes("su") || q.includes("yemek") || q.includes("beslen") || q.includes("protein")) {
+        return "Basit kural: Günlük en az 2.5–3 litre su iç, her öğünde protein bulundur ve antrenmandan sonra şekerli içeceklerden kaçın. Düzenli yürüyüş + uyku yağ yakımını hızlandırır.";
+    }
+
+    // Varsayılan yönlendirme
+    return "Şunları sorabilirsin:\n• \"Bugün ne yapmalıyım?\"\n• \"Durumum nasıl?\"\n• \"Kilom nasıl gidiyor?\"\n• \"Chest Press nasıl yapılır?\" (veya herhangi bir alet adı)";
+}

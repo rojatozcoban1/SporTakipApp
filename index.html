@@ -252,6 +252,34 @@
         </button>
     </nav>
 
+    <!-- AKILLI KOÇ (AI ASİSTAN) -->
+    <button id="coach-fab" class="coach-fab" onclick="toggleCoach()" aria-label="Akıllı Koç">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+    </button>
+
+    <div id="coach-drawer" class="coach-drawer" aria-hidden="true">
+        <div class="coach-head">
+            <div>
+                <div class="coach-title">SporTakip Koç</div>
+                <div class="coach-sub">Cihaz içi akıllı asistan</div>
+            </div>
+            <button class="icon-btn" onclick="toggleCoach()" aria-label="Kapat">✕</button>
+        </div>
+        <div id="coach-messages" class="coach-messages"></div>
+        <div class="coach-chips">
+            <button onclick="askCoachQuick('Bugün ne yapmalıyım?')">Bugün ne var?</button>
+            <button onclick="askCoachQuick('Durumum nasıl?')">Durumum</button>
+            <button onclick="askCoachQuick('Kilom nasıl gidiyor?')">Kilo analizi</button>
+            <button onclick="askCoachQuick('Leg Press nasıl yapılır?')">Leg Press</button>
+        </div>
+        <form class="coach-input-row" onsubmit="handleCoachSubmit(event)">
+            <input type="text" id="coach-input" placeholder="Bir şey sor... (ör. Chest Press)" autocomplete="off" />
+            <button type="submit" class="btn-primary coach-send">Sor</button>
+        </form>
+    </div>
+
     <script src="app.js"></script>
 </body>
 
