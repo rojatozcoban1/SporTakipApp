@@ -5,35 +5,35 @@ const WORKOUTS = {
             name: "Chest Press (Makine)",
             target: "3 set × 10-12 tekrar",
             muscle: "Göğüs & Arka Kol",
-            howTo: "Sırtını sehpaya yasla, koltuk yüksekliğini tutamaçlar göğüs hizanda olacak şekilde ayarla. Nefes vererek öne doğru it, yavaşça geri bırak."
+            howTo: "Sırtını sehpaya yasla, tutamaçları göğüs hizana ayarla. Nefes vererek öne it, yavaşça geri bırak."
         },
         {
             id: "lat_pulldown",
             name: "Lat Pulldown",
             target: "3 set × 10-12 tekrar",
             muscle: "Sırt",
-            howTo: "Geniş barı omuz genişliğinden biraz fazla tut. Bacaklarını mindere sabitle, sırtını dik tutarak barı çenenin altına/üst göğsüne doğru çek."
+            howTo: "Barı omuz genişliğinden biraz fazla tut. Bacaklarını mindere sabitle, dik durarak üst göğsüne çek."
         },
         {
             id: "shoulder_press",
             name: "Shoulder Press (Makine)",
             target: "3 set × 10-12 tekrar",
             muscle: "Omuz",
-            howTo: "Sırtını tam yasla, dirseklerin hafif önde olsun. Nefes vererek kolları yukarı it (dirsekleri tamamen kilitleme), kontrollü indir."
+            howTo: "Sırtını tam yasla. Nefes vererek kolları yukarı it (dirsekleri tam kilitleme), kontrollü indir."
         },
         {
             id: "bicep_curl",
             name: "Bicep Curl (Dambıl / Makine)",
             target: "3 set × 12 tekrar",
             muscle: "Ön Kol",
-            howTo: "Dirseklerini vücuduna yapışık tut. Sadece ön kolunu bükerek ağırlığı omuzuna doğru kaldır, sallanma."
+            howTo: "Dirseklerini vücuduna yapışık tut. Sadece ön kolunu bükerek kaldır, gövdeni sallama."
         },
         {
             id: "tricep_pushdown",
             name: "Tricep Pushdown (Kablo)",
             target: "3 set × 12 tekrar",
             muscle: "Arka Kol",
-            howTo: "Kablo makinesinin önünde dik dur, dirseklerini yanlarına kilitle. Halatı veya barı aşağı doğru itip arka kolunu sık."
+            howTo: "Dik dur, dirseklerini yanlarına sabitle. Halatı veya barı aşağı itip arka kolunu sık."
         }
     ],
     lower: [
@@ -42,40 +42,42 @@ const WORKOUTS = {
             name: "Leg Press",
             target: "3 set × 10-12 tekrar",
             muscle: "Tüm Bacak",
-            howTo: "Ayaklarını platforma omuz genişliğinde koy. Platformu iterken dizlerini tam kilitleme, indirirken dizlerin göğsüne yaklaşsın ama belin kalkmasın."
+            howTo: "Ayaklarını omuz genişliğinde yerleştir. İterken dizlerini tam kilitleme, belini minderde tut."
         },
         {
             id: "leg_curl",
             name: "Leg Curl",
             target: "3 set × 12 tekrar",
             muscle: "Arka Bacak",
-            howTo: "Yastığı topuklarının hemen üstüne ayarla. Bacaklarını kontrollü şekilde aşağı/geriye bük ve yavaşça bırak."
+            howTo: "Yastığı topuklarının hemen üstüne ayarla. Kontrollü şekilde bük ve yavaşça bırak."
         },
         {
             id: "leg_extension",
             name: "Leg Extension",
             target: "3 set × 12 tekrar",
             muscle: "Ön Bacak",
-            howTo: "Diz kapağın makinenin dönüş ekseniyle hizalı olsun. Bacaklarını yukarı düzleştir, üstte 1 saniye bekle ve indir."
+            howTo: "Diz kapağın makine ekseniyle hizalı olsun. Bacaklarını yukarı düzleştirip 1 saniye bekle."
         },
         {
             id: "calf_raise",
             name: "Calf Raise",
             target: "3 set × 15 tekrar",
             muscle: "Baldır",
-            howTo: "Parmak uçlarında yükselip en üstte baldırını sık, ardından topuklarını yavaşça aşağı indir."
+            howTo: "Parmak uçlarında yükselip en üstte baldırını sık, topuklarını yavaşça aşağı indir."
         },
         {
             id: "plank",
             name: "Plank",
             target: "3 set × 30 sn",
             muscle: "Karın / Core",
-            howTo: "Ön kolların yerde, vücudun baştan topuğa dümdüz olsun. Kalçanı düşürme veya havaya kaldırma, karnını sıkı tut."
+            howTo: "Ön kolların yerde, vücudun baştan topuğa düz olsun. Karnını ve kalçanı sıkı tut."
         }
     ]
 };
 
 const TODAY = new Date().toISOString().split("T")[0];
+let currentWorkoutType = "upper";
+let restInterval = null;
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("current-date").textContent = new Date().toLocaleDateString("tr-TR", {
@@ -85,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadState();
     selectWorkout("upper", document.querySelector(".day-btn"));
     renderGuide();
+    renderWeightLogs();
 });
 
 function loadState() {
@@ -94,15 +97,17 @@ function loadState() {
     const streak = parseInt(localStorage.getItem("no_junk_streak") || "0", 10);
     const doneToday = localStorage.getItem(`no_junk_${TODAY}`) === "true";
     document.getElementById("streak-count").textContent = streak;
+    document.getElementById("streak-badge").textContent = streak >= 7 ? "🔥 Harika Seri" : streak >= 1 ? "🔥 Devam Et" : "🔥 Başlangıç";
+
     const btn = document.getElementById("btn-no-junk");
     if (doneToday) {
-        btn.textContent = "Bugün Başarıyla Tamamlandı";
+        btn.textContent = "Bugün Temiz Tamamlandı ✓";
         btn.classList.add("done");
     }
 
     ["breakfast", "lunch", "dinner"].forEach((meal) => {
-        const checked = localStorage.getItem(`meal_${meal}_${TODAY}`) === "true";
-        document.getElementById(`meal-${meal}`).checked = checked;
+        document.getElementById(`meal-${meal}`).checked =
+            localStorage.getItem(`meal_${meal}_${TODAY}`) === "true";
     });
 }
 
@@ -133,17 +138,44 @@ function toggleNoJunk() {
         localStorage.setItem(key, "true");
         streak += 1;
         localStorage.setItem("no_junk_streak", streak);
-        btn.textContent = "Bugün Başarıyla Tamamlandı";
+        btn.textContent = "Bugün Temiz Tamamlandı ✓";
         btn.classList.add("done");
     }
     document.getElementById("streak-count").textContent = streak;
+    document.getElementById("streak-badge").textContent = streak >= 7 ? "🔥 Harika Seri" : "🔥 Devam Et";
 }
 
 function saveMeals() {
     ["breakfast", "lunch", "dinner"].forEach((meal) => {
-        const val = document.getElementById(`meal-${meal}`).checked;
-        localStorage.setItem(`meal_${meal}_${TODAY}`, val);
+        localStorage.setItem(`meal_${meal}_${TODAY}`, document.getElementById(`meal-${meal}`).checked);
     });
+}
+
+function saveWeightLog() {
+    const input = document.getElementById("weight-input");
+    const val = parseFloat(input.value);
+    if (!val || val <= 0) return;
+
+    const logs = JSON.parse(localStorage.getItem("weight_logs") || "[]");
+    logs.unshift({
+        date: new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "short" }),
+        weight: val.toFixed(1)
+    });
+    localStorage.setItem("weight_logs", JSON.stringify(logs.slice(0, 8)));
+    input.value = "";
+    renderWeightLogs();
+}
+
+function renderWeightLogs() {
+    const logs = JSON.parse(localStorage.getItem("weight_logs") || "[]");
+    const container = document.getElementById("weight-history");
+    if (!logs.length) {
+        container.innerHTML = `<div class="muted-small">Henüz kilo kaydı yok.</div>`;
+        return;
+    }
+    container.innerHTML = logs
+        .map((l) => `<div class="weight-log-item"><span>${l.date}</span><strong>${l.weight} kg</strong></div>`)
+        .join("");
 }
 
 function switchTab(tabName, el) {
@@ -154,6 +186,7 @@ function switchTab(tabName, el) {
 }
 
 function selectWorkout(type, el) {
+    currentWorkoutType = type;
     document.querySelectorAll(".day-btn").forEach((b) => b.classList.remove("active"));
     el.classList.add("active");
     const list = document.getElementById("workout-list");
@@ -175,20 +208,54 @@ function selectWorkout(type, el) {
         <div class="exercise-inputs">
           <label>Son Ağırlık (kg):</label>
           <input type="number" inputmode="decimal" placeholder="ör. 25"
-            value="${savedWeight}" onchange="saveWeight('${ex.id}', this.value)" />
+            value="${savedWeight}" onchange="saveExerciseWeight('${ex.id}', this.value)" />
         </div>
       </div>`;
         })
         .join("");
+    updateWorkoutProgress();
 }
 
-function saveWeight(id, val) {
+function saveExerciseWeight(id, val) {
     localStorage.setItem(`weight_${id}`, val);
 }
 
 function toggleExerciseDone(id, checkbox) {
     localStorage.setItem(`done_${id}_${TODAY}`, checkbox.checked);
     checkbox.closest(".exercise-card").classList.toggle("done", checkbox.checked);
+    updateWorkoutProgress();
+}
+
+function updateWorkoutProgress() {
+    const list = WORKOUTS[currentWorkoutType];
+    const doneCount = list.filter((ex) => localStorage.getItem(`done_${ex.id}_${TODAY}`) === "true").length;
+    document.getElementById("workout-progress-text").textContent = `${doneCount} / ${list.length}`;
+}
+
+function startRest(seconds) {
+    stopRest();
+    let remaining = seconds;
+    updateRestUI(remaining);
+    restInterval = setInterval(() => {
+        remaining -= 1;
+        updateRestUI(remaining);
+        if (remaining <= 0) {
+            stopRest();
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        }
+    }, 1000);
+}
+
+function stopRest() {
+    if (restInterval) clearInterval(restInterval);
+    restInterval = null;
+    document.getElementById("rest-timer").textContent = "00:00";
+}
+
+function updateRestUI(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    document.getElementById("rest-timer").textContent = `${m}:${s}`;
 }
 
 function renderGuide() {

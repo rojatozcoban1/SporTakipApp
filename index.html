@@ -15,29 +15,40 @@
 
 <body>
     <header class="app-header">
-        <h1>SporTakip</h1>
+        <div>
+            <h1>SporTakip</h1>
+            <span class="subtitle">1 Aylık Dönüşüm Planı</span>
+        </div>
         <span id="current-date" class="date-badge"></span>
     </header>
 
     <main class="container">
         <!-- 1. GÜNÜN ÖZETİ -->
         <section id="tab-home" class="tab-content active">
-            <div class="card highlight-card">
-                <h3>Dışarıdan Yemedim Serisi</h3>
-                <div class="streak-row">
-                    <span id="streak-count" class="big-number">0</span>
-                    <span class="unit">gün</span>
+            <div class="card hero-card">
+                <div class="hero-top">
+                    <div>
+                        <h3>Dışarıdan Yemedim Serisi</h3>
+                        <div class="streak-row">
+                            <span id="streak-count" class="big-number accent-text">0</span>
+                            <span class="unit">/ 30 gün</span>
+                        </div>
+                    </div>
+                    <div class="badge-pill" id="streak-badge">🔥 Başlangıç</div>
                 </div>
                 <button id="btn-no-junk" class="btn-primary" onclick="toggleNoJunk()">
-                    Bugünü Onayla
+                    Bugünü Temiz Tamamla
                 </button>
             </div>
 
             <div class="card">
-                <h3>Su Tüketimi (Hedef: 3000 ml)</h3>
+                <div class="card-head">
+                    <h3>Su Tüketimi</h3>
+                    <span class="muted-small">Hedef: 3000 ml</span>
+                </div>
                 <div class="water-display">
                     <span id="water-amount" class="big-number">0</span>
-                    <span class="unit">/ 3000 ml</span>
+                    <span class="unit">ml</span>
                 </div>
                 <div class="progress-bar">
                     <div id="water-progress" class="progress-fill"></div>
@@ -51,19 +62,62 @@
 
             <div class="card">
                 <h3>KYK & Günlük Öğün Kontrolü</h3>
-                <label class="check-item"><input type="checkbox" id="meal-breakfast" onchange="saveMeals()"> Sabah
-                    Kahvaltısı (Yumurta/Peynir)</label>
-                <label class="check-item"><input type="checkbox" id="meal-lunch" onchange="saveMeals()"> Öğle Pratik
-                    Protein (Ton/Lor/Yoğurt)</label>
-                <label class="check-item"><input type="checkbox" id="meal-dinner" onchange="saveMeals()"> Akşam Yemeği
-                    (Karbonhidrat Az)</label>
+                <label class="check-item">
+                    <input type="checkbox" id="meal-breakfast" onchange="saveMeals()">
+                    <div>
+                        <div class="item-title">Sabah Kahvaltısı</div>
+                        <div class="item-sub">Yumurta, peynir, yeşillik (Poğaça yok)</div>
+                    </div>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="meal-lunch" onchange="saveMeals()">
+                    <div>
+                        <div class="item-title">Öğle Pratik Protein</div>
+                        <div class="item-sub">Ton balığı / lor / yoğurt / kefir</div>
+                    </div>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" id="meal-dinner" onchange="saveMeals()">
+                    <div>
+                        <div class="item-title">Akşam Yemeği</div>
+                        <div class="item-sub">Ana yemek tam, pilav/makarna az</div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="card">
+                <h3>Kilo Takibi</h3>
+                <div class="weight-row">
+                    <input type="number" id="weight-input" step="0.1" inputmode="decimal"
+                        placeholder="Güncel kilo (kg)" />
+                    <button class="btn-secondary" style="flex:0 0 auto; padding: 10px 18px;"
+                        onclick="saveWeightLog()">Kaydet</button>
+                </div>
+                <div id="weight-history" class="weight-history"></div>
             </div>
         </section>
 
         <!-- 2. ANTRENMAN -->
         <section id="tab-workout" class="tab-content">
+            <div class="card timer-card">
+                <div class="timer-top">
+                    <div>
+                        <div class="muted-small">Set Arası Dinlenme</div>
+                        <div id="rest-timer" class="timer-display">00:00</div>
+                    </div>
+                    <div class="timer-btns">
+                        <button class="btn-chip" onclick="startRest(60)">60 sn</button>
+                        <button class="btn-chip" onclick="startRest(90)">90 sn</button>
+                        <button class="btn-chip ghost" onclick="stopRest()">Durdur</button>
+                    </div>
+                </div>
+            </div>
+
             <div class="card">
-                <h3>Haftalık Program</h3>
+                <div class="card-head">
+                    <h3>Antrenman Programı</h3>
+                    <span id="workout-progress-text" class="badge-pill">0 / 5</span>
+                </div>
                 <div class="day-switcher">
                     <button class="day-btn active" onclick="selectWorkout('upper', this)">Üst Vücut</button>
                     <button class="day-btn" onclick="selectWorkout('lower', this)">Alt Vücut</button>
@@ -76,17 +130,33 @@
         <section id="tab-guide" class="tab-content">
             <div class="card">
                 <h3>Makine & Hareket Rehberi</h3>
-                <p class="muted">Ağırlık veya makine detaylarını sonraki adımda buraya 3D/GIF destekli ekleyeceğiz.</p>
+                <p class="muted">Yurt salonundaki temel makinelerin doğru kullanımı ve hedef bölgeleri.</p>
                 <div id="guide-list"></div>
             </div>
         </section>
     </main>
 
-    <!-- Alt Navigasyon (iOS Tarzı) -->
+    <!-- Modern iOS Alt Navigasyon -->
     <nav class="bottom-nav">
-        <button class="nav-btn active" onclick="switchTab('home', this)">Özet</button>
-        <button class="nav-btn" onclick="switchTab('workout', this)">Antrenman</button>
-        <button class="nav-btn" onclick="switchTab('guide', this)">Rehber</button>
+        <button class="nav-btn active" onclick="switchTab('home', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z" />
+            </svg>
+            <span>Özet</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('workout', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11" />
+            </svg>
+            <span>Antrenman</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('guide', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Rehber</span>
+        </button>
     </nav>
 
     <script src="app.js"></script>
