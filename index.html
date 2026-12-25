@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SporTakip" />
+    <link rel="manifest" href="manifest.json" />
+    <title>SporTakipApp</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>SporTakip</h1>
+        <span id="current-date" class="date-badge"></span>
+    </header>
+
+    <main class="container">
+        <!-- 1. GÜNÜN ÖZETİ -->
+        <section id="tab-home" class="tab-content active">
+            <div class="card highlight-card">
+                <h3>Dışarıdan Yemedim Serisi</h3>
+                <div class="streak-row">
+                    <span id="streak-count" class="big-number">0</span>
+                    <span class="unit">gün</span>
+                </div>
+                <button id="btn-no-junk" class="btn-primary" onclick="toggleNoJunk()">
+                    Bugünü Onayla
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>Su Tüketimi (Hedef: 3000 ml)</h3>
+                <div class="water-display">
+                    <span id="water-amount" class="big-number">0</span>
+                    <span class="unit">/ 3000 ml</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="water-progress" class="progress-fill"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-secondary" onclick="addWater(250)">+250 ml</button>
+                    <button class="btn-secondary" onclick="addWater(500)">+500 ml</button>
+                    <button class="btn-ghost" onclick="resetWater()">Sıfırla</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>KYK & Günlük Öğün Kontrolü</h3>
+                <label class="check-item"><input type="checkbox" id="meal-breakfast" onchange="saveMeals()"> Sabah
+                    Kahvaltısı (Yumurta/Peynir)</label>
+                <label class="check-item"><input type="checkbox" id="meal-lunch" onchange="saveMeals()"> Öğle Pratik
+                    Protein (Ton/Lor/Yoğurt)</label>
+                <label class="check-item"><input type="checkbox" id="meal-dinner" onchange="saveMeals()"> Akşam Yemeği
+                    (Karbonhidrat Az)</label>
+            </div>
+        </section>
+
+        <!-- 2. ANTRENMAN -->
+        <section id="tab-workout" class="tab-content">
+            <div class="card">
+                <h3>Haftalık Program</h3>
+                <div class="day-switcher">
+                    <button class="day-btn active" onclick="selectWorkout('upper', this)">Üst Vücut</button>
+                    <button class="day-btn" onclick="selectWorkout('lower', this)">Alt Vücut</button>
+                </div>
+                <div id="workout-list"></div>
+            </div>
+        </section>
+
+        <!-- 3. HAREKET REHBERİ -->
+        <section id="tab-guide" class="tab-content">
+            <div class="card">
+                <h3>Makine & Hareket Rehberi</h3>
+                <p class="muted">Ağırlık veya makine detaylarını sonraki adımda buraya 3D/GIF destekli ekleyeceğiz.</p>
+                <div id="guide-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Navigasyon (iOS Tarzı) -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="switchTab('home', this)">Özet</button>
+        <button class="nav-btn" onclick="switchTab('workout', this)">Antrenman</button>
+        <button class="nav-btn" onclick="switchTab('guide', this)">Rehber</button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

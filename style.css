@@ -1,0 +1,238 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    padding-bottom: 85px;
+    min-height: 100vh;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: env(safe-area-inset-top, 16px) 20px 16px;
+    padding-top: max(env(safe-area-inset-top), 20px);
+    background-color: rgba(15, 23, 42, 0.9);
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+.app-header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.date-badge {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--card);
+    padding: 5px 10px;
+    border-radius: 99px;
+}
+
+.container {
+    padding: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+}
+
+.highlight-card {
+    border-color: var(--accent);
+}
+
+.card h3 {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.big-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.unit {
+    color: var(--muted);
+    margin-left: 6px;
+    font-size: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: var(--bg);
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 12px 0 16px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.btn-group {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: #022c22;
+    margin-top: 12px;
+}
+
+.btn-primary.done {
+    background: #334155;
+    color: var(--accent);
+}
+
+.btn-secondary {
+    flex: 1;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--muted);
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.check-item:last-child {
+    border-bottom: none;
+}
+
+.check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+}
+
+.day-switcher {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.day-btn {
+    flex: 1;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.day-btn.active {
+    background: var(--accent);
+    color: #022c22;
+}
+
+.exercise-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exercise-item:last-child {
+    border-bottom: none;
+}
+
+.exercise-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.exercise-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    background: rgba(15, 23, 42, 0.95);
+    border-top: 1px solid var(--border);
+    padding: 10px 10px max(env(safe-area-inset-bottom), 14px);
+    backdrop-filter: blur(10px);
+}
+
+.nav-btn {
+    flex: 1;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+.nav-btn.active {
+    color: var(--accent);
+}
