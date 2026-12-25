@@ -14,75 +14,75 @@
 </head>
 
 <body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
     <header class="app-header">
         <div>
             <h1>SporTakip</h1>
-            <span class="subtitle">1 Aylık Dönüşüm Planı</span>
+            <span class="subtitle" id="today-plan-badge">Program Yükleniyor...</span>
         </div>
         <span id="current-date" class="date-badge"></span>
     </header>
 
     <main class="container">
-        <!-- 1. GÜNÜN ÖZETİ -->
+        <!-- 1. ÖZET & KALORİ YAKIM -->
         <section id="tab-home" class="tab-content active">
             <div class="card hero-card">
-                <div class="hero-top">
-                    <div>
-                        <h3>Dışarıdan Yemedim Serisi</h3>
-                        <div class="streak-row">
-                            <span id="streak-count" class="big-number accent-text">0</span>
-                            <span class="unit">/ 30 gün</span>
+                <div class="ring-layout">
+                    <div class="ring-wrap">
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="50" />
+                            <circle class="ring-fill" id="kcal-ring" cx="60" cy="60" r="50" />
+                        </svg>
+                        <div class="ring-center">
+                            <span id="total-kcal" class="ring-number">0</span>
+                            <span class="ring-label">kcal</span>
                         </div>
                     </div>
-                    <div class="badge-pill" id="streak-badge">🔥 Başlangıç</div>
+                    <div class="hero-stats">
+                        <div class="stat-pill">
+                            <span class="stat-label">Günlük Hedef</span>
+                            <strong class="stat-val">500 kcal</strong>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-label">Ağırlık</span>
+                            <strong class="stat-val accent-green" id="home-strength-kcal">0 kcal</strong>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-label">Kardiyo</span>
+                            <strong class="stat-val accent-orange" id="home-cardio-kcal">0 kcal</strong>
+                        </div>
+                    </div>
                 </div>
-                <button id="btn-no-junk" class="btn-primary" onclick="toggleNoJunk()">
-                    Bugünü Temiz Tamamla
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <h3>Bugünün Antrenmanı</h3>
+                    <span class="badge-pill" id="home-day-type">-</span>
+                </div>
+                <p class="item-sub" id="home-day-focus" style="margin-bottom: 14px;"></p>
+                <button class="btn-primary" onclick="goToWorkout()">
+                    Antrenmana Başla
                 </button>
             </div>
 
             <div class="card">
                 <div class="card-head">
-                    <h3>Su Tüketimi</h3>
-                    <span class="muted-small">Hedef: 3000 ml</span>
+                    <h3>Kardiyo Ekle</h3>
+                    <span class="badge-pill orange-pill">Eğimli Yürüyüş</span>
                 </div>
-                <div class="water-display">
-                    <span id="water-amount" class="big-number">0</span>
-                    <span class="unit">ml</span>
+                <div class="cardio-controls">
+                    <button class="btn-cardio" onclick="addCardio(10)">+10 dk<small>~95 kcal</small></button>
+                    <button class="btn-cardio" onclick="addCardio(15)">+15 dk<small>~145 kcal</small></button>
+                    <button class="btn-cardio" onclick="addCardio(20)">+20 dk<small>~190 kcal</small></button>
                 </div>
-                <div class="progress-bar">
-                    <div id="water-progress" class="progress-fill"></div>
+                <div class="cardio-footer">
+                    <span class="muted-small">Bugün toplam: <strong id="cardio-mins"
+                            style="color:var(--text)">0</strong> dk</span>
+                    <button class="btn-ghost-sm" onclick="resetCardio()">Sıfırla</button>
                 </div>
-                <div class="btn-group">
-                    <button class="btn-secondary" onclick="addWater(250)">+250 ml</button>
-                    <button class="btn-secondary" onclick="addWater(500)">+500 ml</button>
-                    <button class="btn-ghost" onclick="resetWater()">Sıfırla</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>KYK & Günlük Öğün Kontrolü</h3>
-                <label class="check-item">
-                    <input type="checkbox" id="meal-breakfast" onchange="saveMeals()">
-                    <div>
-                        <div class="item-title">Sabah Kahvaltısı</div>
-                        <div class="item-sub">Yumurta, peynir, yeşillik (Poğaça yok)</div>
-                    </div>
-                </label>
-                <label class="check-item">
-                    <input type="checkbox" id="meal-lunch" onchange="saveMeals()">
-                    <div>
-                        <div class="item-title">Öğle Pratik Protein</div>
-                        <div class="item-sub">Ton balığı / lor / yoğurt / kefir</div>
-                    </div>
-                </label>
-                <label class="check-item">
-                    <input type="checkbox" id="meal-dinner" onchange="saveMeals()">
-                    <div>
-                        <div class="item-title">Akşam Yemeği</div>
-                        <div class="item-sub">Ana yemek tam, pilav/makarna az</div>
-                    </div>
-                </label>
             </div>
 
             <div class="card">
@@ -108,54 +108,70 @@
                     <div class="timer-btns">
                         <button class="btn-chip" onclick="startRest(60)">60 sn</button>
                         <button class="btn-chip" onclick="startRest(90)">90 sn</button>
-                        <button class="btn-chip ghost" onclick="stopRest()">Durdur</button>
+                        <button class="btn-chip ghost" onclick="stopRest()">Dur</button>
                     </div>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card-head">
-                    <h3>Antrenman Programı</h3>
-                    <span id="workout-progress-text" class="badge-pill">0 / 5</span>
+                    <h3>Antrenman</h3>
+                    <span id="workout-progress-text" class="badge-pill">0 / 0</span>
                 </div>
                 <div class="day-switcher">
-                    <button class="day-btn active" onclick="selectWorkout('upper', this)">Üst Vücut</button>
-                    <button class="day-btn" onclick="selectWorkout('lower', this)">Alt Vücut</button>
+                    <button class="day-btn active" id="btn-upper" onclick="selectWorkout('upper')">Üst Vücut</button>
+                    <button class="day-btn" id="btn-lower" onclick="selectWorkout('lower')">Alt Vücut</button>
                 </div>
                 <div id="workout-list"></div>
             </div>
         </section>
 
-        <!-- 3. HAREKET REHBERİ -->
+        <!-- 3. TAKVİM -->
+        <section id="tab-schedule" class="tab-content">
+            <div class="card">
+                <div class="card-head">
+                    <h3>26 Aralık – 26 Ocak</h3>
+                    <span class="badge-pill">32 Gün</span>
+                </div>
+                <div id="schedule-list"></div>
+            </div>
+        </section>
+
+        <!-- 4. ALET REHBERİ -->
         <section id="tab-guide" class="tab-content">
             <div class="card">
-                <h3>Makine & Hareket Rehberi</h3>
-                <p class="muted">Yurt salonundaki temel makinelerin doğru kullanımı ve hedef bölgeleri.</p>
+                <h3>Alet Görselleri & Rehber</h3>
                 <div id="guide-list"></div>
             </div>
         </section>
     </main>
 
-    <!-- Modern iOS Alt Navigasyon -->
     <nav class="bottom-nav">
-        <button class="nav-btn active" onclick="switchTab('home', this)">
+        <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z" />
+                <path d="M12 2c1 4-2 6 0 10 2-1.5 3-3.5 3-6 2.5 2.5 4 5.5 4 8.5a7 7 0 1 1-14 0C5 9 9 6 12 2z" />
             </svg>
-            <span>Özet</span>
+            <span>Kalori</span>
         </button>
-        <button class="nav-btn" onclick="switchTab('workout', this)">
+        <button class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11" />
             </svg>
             <span>Antrenman</span>
         </button>
-        <button class="nav-btn" onclick="switchTab('guide', this)">
+        <button class="nav-btn" id="nav-schedule" onclick="switchTab('schedule')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>Takvim</span>
+        </button>
+        <button class="nav-btn" id="nav-guide" onclick="switchTab('guide')">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path
                     d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
-            <span>Rehber</span>
+            <span>Aletler</span>
         </button>
     </nav>
 
