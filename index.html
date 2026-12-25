@@ -6,34 +6,42 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="SporTakip" />
     <link rel="manifest" href="manifest.json" />
     <title>SporTakipApp</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="apple-touch-icon" href="icon.png" />
 </head>
 
 <body>
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
-
     <header class="app-header">
         <div>
             <h1>SporTakip</h1>
-            <span class="subtitle" id="today-plan-badge">Program Yükleniyor...</span>
+            <span class="subtitle" id="today-plan-badge">Program Yükleniyor</span>
         </div>
-        <span id="current-date" class="date-badge"></span>
+        <div class="header-actions">
+            <span id="current-date" class="date-badge"></span>
+            <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" aria-label="Tema Değiştir"
+                title="Açık / Koyu Tema">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 1-9-9z" />
+                </svg>
+            </button>
+        </div>
     </header>
 
     <main class="container">
-        <!-- 1. ÖZET & KALORİ YAKIM -->
+        <!-- 1. ÖZET & KALORİ -->
         <section id="tab-home" class="tab-content active">
             <div class="card hero-card">
                 <div class="ring-layout">
                     <div class="ring-wrap">
                         <svg class="progress-ring" viewBox="0 0 120 120">
                             <circle class="ring-bg" cx="60" cy="60" r="50" />
-                            <circle class="ring-fill" id="kcal-ring" cx="60" cy="60" r="50" />
+                            <circle class="ring-seg ring-workout" id="ring-workout" cx="60" cy="60" r="50" />
+                            <circle class="ring-seg ring-cardio" id="ring-cardio" cx="60" cy="60" r="50" />
+                            <circle class="ring-seg ring-steps" id="ring-steps" cx="60" cy="60" r="50" />
                         </svg>
                         <div class="ring-center">
                             <span id="total-kcal" class="ring-number">0</span>
@@ -42,62 +50,126 @@
                     </div>
                     <div class="hero-stats">
                         <div class="stat-pill">
-                            <span class="stat-label">Günlük Hedef</span>
-                            <strong class="stat-val">500 kcal</strong>
+                            <span class="stat-label"><i class="dot dot-primary"></i>Antrenman</span>
+                            <strong class="stat-val" id="home-strength-kcal">0 kcal</strong>
                         </div>
                         <div class="stat-pill">
-                            <span class="stat-label">Antrenman</span>
-                            <strong class="stat-val accent-green" id="home-strength-kcal">0 kcal</strong>
+                            <span class="stat-label"><i class="dot dot-mid"></i>Kardiyo</span>
+                            <strong class="stat-val" id="home-cardio-kcal">0 kcal</strong>
                         </div>
                         <div class="stat-pill">
-                            <span class="stat-label">Kardiyo</span>
-                            <strong class="stat-val accent-orange" id="home-cardio-kcal">0 kcal</strong>
+                            <span class="stat-label"><i class="dot dot-soft"></i>Adım</span>
+                            <strong class="stat-val" id="home-steps-kcal">0 kcal</strong>
                         </div>
                     </div>
                 </div>
+                <div class="calc-meta" id="active-weight-info">Hesap baz kilosu: 100 kg</div>
             </div>
 
+            <!-- BUGÜNÜN PROGRAMI -->
             <div class="card">
                 <div class="card-head">
                     <h3>Bugünün Programı</h3>
                     <span class="badge-pill" id="home-day-type">-</span>
                 </div>
-                <p class="item-sub" id="home-day-focus" style="margin-bottom: 14px;"></p>
+                <p class="item-sub" id="home-day-focus"></p>
                 <button class="btn-primary" onclick="goToTodayWorkout()">
-                    Bugünün Adımlarını Aç
+                    Antrenmana Başla
                 </button>
             </div>
 
+            <!-- ADIM TAKİP -->
             <div class="card">
                 <div class="card-head">
-                    <h3>Ek Kardiyo Ekle</h3>
-                    <span class="badge-pill orange-pill">Eğimli Yürüyüş</span>
+                    <h3>Adım Takibi</h3>
+                    <span class="badge-pill outline" id="steps-badge">0 adım</span>
                 </div>
-                <div class="cardio-controls">
-                    <button class="btn-cardio" onclick="addCardio(10)">+10 dk<small>~95 kcal</small></button>
-                    <button class="btn-cardio" onclick="addCardio(15)">+15 dk<small>~145 kcal</small></button>
-                    <button class="btn-cardio" onclick="addCardio(20)">+20 dk<small>~190 kcal</small></button>
+                <div class="input-row">
+                    <input type="number" id="steps-input" inputmode="numeric" placeholder="Günlük adım sayısı" />
+                    <button class="btn-secondary" onclick="setStepsFromInput()">Kaydet</button>
                 </div>
-                <div class="cardio-footer">
-                    <span class="muted-small">Bugün toplam: <strong id="cardio-mins"
-                            style="color:var(--text)">0</strong> dk</span>
+                <div class="grid-3">
+                    <button class="btn-tile" onclick="addSteps(500)">+500<small>adım</small></button>
+                    <button class="btn-tile" onclick="addSteps(1000)">+1000<small>adım</small></button>
+                    <button class="btn-tile" onclick="addSteps(2500)">+2500<small>adım</small></button>
+                </div>
+                <div class="card-footer">
+                    <span class="muted-small">Canlı hareket sensörü</span>
+                    <div class="inline-actions">
+                        <button class="btn-chip" id="btn-live-steps" onclick="toggleLiveSteps()">Başlat</button>
+                        <button class="btn-ghost-sm" onclick="resetSteps()">Sıfırla</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EK KARDİYO -->
+            <div class="card">
+                <div class="card-head">
+                    <h3>Ek Kardiyo</h3>
+                    <span class="badge-pill outline">Eğimli Yürüyüş</span>
+                </div>
+                <div class="grid-3">
+                    <button class="btn-tile" onclick="addCardio(10)">+10 dk<small id="c-lbl-10">~95
+                            kcal</small></button>
+                    <button class="btn-tile" onclick="addCardio(15)">+15 dk<small id="c-lbl-15">~145
+                            kcal</small></button>
+                    <button class="btn-tile" onclick="addCardio(20)">+20 dk<small id="c-lbl-20">~190
+                            kcal</small></button>
+                </div>
+                <div class="card-footer">
+                    <span class="muted-small">Bugün toplam: <strong id="cardio-mins">0</strong> dk</span>
                     <button class="btn-ghost-sm" onclick="resetCardio()">Sıfırla</button>
                 </div>
             </div>
 
+            <!-- SON 7 GÜN ÖZETİ -->
+            <div class="card">
+                <div class="card-head">
+                    <h3>Son 7 Gün</h3>
+                    <span class="badge-pill" id="streak-badge">0 gün seri</span>
+                </div>
+                <div class="chart-wrap" id="weekly-chart"></div>
+                <div class="chart-legend">
+                    <span><i class="dot dot-primary"></i>Antrenman</span>
+                    <span><i class="dot dot-mid"></i>Kardiyo</span>
+                    <span><i class="dot dot-soft"></i>Adım</span>
+                </div>
+                <div class="card-footer">
+                    <span class="muted-small">Adım: <strong id="weekly-steps-total">0</strong></span>
+                    <span class="muted-small">Toplam: <strong id="weekly-kcal-total">0 kcal</strong></span>
+                </div>
+            </div>
+
+            <!-- KİLO TAKİBİ -->
             <div class="card">
                 <h3>Kilo Takibi</h3>
-                <div class="weight-row">
+                <div class="input-row">
                     <input type="number" id="weight-input" step="0.1" inputmode="decimal"
                         placeholder="Güncel kilo (kg)" />
-                    <button class="btn-secondary" style="flex:0 0 auto; padding: 10px 18px;"
-                        onclick="saveWeightLog()">Kaydet</button>
+                    <button class="btn-secondary" onclick="saveWeightLog()">Kaydet</button>
                 </div>
                 <div id="weight-history" class="weight-history"></div>
             </div>
         </section>
 
-        <!-- 2. GÜNÜN DETAYLI, ADIM ADIM ANTRENMANI -->
+        <!-- VERİ YEDEKLEME -->
+        <div class="card">
+            <div class="card-head">
+                <h3>Veri Yedekleme</h3>
+                <span class="badge-pill outline">JSON</span>
+            </div>
+            <p class="muted-small" style="margin:8px 0 12px;">Tüm kayıtlarını telefonuna indir veya eski bir yedeği geri
+                yükle.</p>
+            <div class="inline-actions" style="width:100%;">
+                <button class="btn-secondary" style="flex:1;" onclick="exportBackup()">Yedek İndir</button>
+                <label class="btn-secondary" style="flex:1; text-align:center; cursor:pointer;">
+                    Yedek Yükle
+                    <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+                </label>
+            </div>
+        </div>
+
+        <!-- 2. ANTRENMAN -->
         <section id="tab-workout" class="tab-content">
             <div class="card timer-card">
                 <div class="timer-top">
@@ -105,10 +177,10 @@
                         <div class="muted-small">Set Arası Dinlenme</div>
                         <div id="rest-timer" class="timer-display">00:00</div>
                     </div>
-                    <div class="timer-btns">
+                    <div class="inline-actions">
                         <button class="btn-chip" onclick="startRest(60)">60 sn</button>
                         <button class="btn-chip" onclick="startRest(90)">90 sn</button>
-                        <button class="btn-chip ghost" onclick="stopRest()">Dur</button>
+                        <button class="btn-ghost-sm" onclick="stopRest()">Dur</button>
                     </div>
                 </div>
             </div>
@@ -116,16 +188,16 @@
             <div class="card">
                 <div class="card-head">
                     <div>
-                        <h3 id="workout-day-title" style="margin-bottom:2px; color:var(--text);">Bugünün Planı</h3>
+                        <h3 id="workout-day-title" class="title-strong">Bugünün Planı</h3>
                         <span class="muted-small" id="workout-day-sub">Adım adım takip</span>
                     </div>
                     <span id="workout-progress-text" class="badge-pill">0 / 0</span>
                 </div>
-                <div id="back-to-today-wrap" style="display:none; margin-top:10px;">
-                    <button class="btn-ghost-sm" style="color:var(--accent); padding-left:0;"
-                        onclick="goToTodayWorkout()">← Bugünün programına dön</button>
+                <div id="back-to-today-wrap" class="back-wrap" style="display:none;">
+                    <button class="btn-ghost-sm back-link" onclick="goToTodayWorkout()">← Bugünün programına
+                        dön</button>
                 </div>
-                <div id="workout-steps" style="margin-top:14px;"></div>
+                <div id="workout-steps" class="steps-list"></div>
             </div>
         </section>
 
@@ -134,10 +206,9 @@
             <div class="card">
                 <div class="card-head">
                     <h3>26 Aralık – 26 Ocak</h3>
-                    <span class="badge-pill">32 Gün</span>
+                    <span class="badge-pill outline">32 Gün</span>
                 </div>
-                <p class="muted-small" style="margin:6px 0 12px;">Bir güne dokunarak o günün adım adım planını
-                    açabilirsin.</p>
+                <p class="muted-small" style="margin:8px 0 14px;">Bir güne dokunarak o günün planını açabilirsin.</p>
                 <div id="schedule-list"></div>
             </div>
         </section>
@@ -145,34 +216,35 @@
         <!-- 4. ALET REHBERİ -->
         <section id="tab-guide" class="tab-content">
             <div class="card">
-                <h3>Alet Görselleri & Rehber</h3>
-                <div id="guide-list"></div>
+                <h3>Aletler & Rehber</h3>
+                <div id="guide-list" style="margin-top:12px;"></div>
             </div>
         </section>
     </main>
 
     <nav class="bottom-nav">
         <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2c1 4-2 6 0 10 2-1.5 3-3.5 3-6 2.5 2.5 4 5.5 4 8.5a7 7 0 1 1-14 0C5 9 9 6 12 2z" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
             </svg>
-            <span>Kalori</span>
+            <span>Özet</span>
         </button>
         <button class="nav-btn" id="nav-workout" onclick="switchTab('workout')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11" />
             </svg>
             <span>Antrenman</span>
         </button>
         <button class="nav-btn" id="nav-schedule" onclick="switchTab('schedule')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
             <span>Takvim</span>
         </button>
         <button class="nav-btn" id="nav-guide" onclick="switchTab('guide')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <path
                     d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
