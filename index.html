@@ -46,7 +46,7 @@
                             <strong class="stat-val">500 kcal</strong>
                         </div>
                         <div class="stat-pill">
-                            <span class="stat-label">Ağırlık</span>
+                            <span class="stat-label">Antrenman</span>
                             <strong class="stat-val accent-green" id="home-strength-kcal">0 kcal</strong>
                         </div>
                         <div class="stat-pill">
@@ -59,18 +59,18 @@
 
             <div class="card">
                 <div class="card-head">
-                    <h3>Bugünün Antrenmanı</h3>
+                    <h3>Bugünün Programı</h3>
                     <span class="badge-pill" id="home-day-type">-</span>
                 </div>
                 <p class="item-sub" id="home-day-focus" style="margin-bottom: 14px;"></p>
-                <button class="btn-primary" onclick="goToWorkout()">
-                    Antrenmana Başla
+                <button class="btn-primary" onclick="goToTodayWorkout()">
+                    Bugünün Adımlarını Aç
                 </button>
             </div>
 
             <div class="card">
                 <div class="card-head">
-                    <h3>Kardiyo Ekle</h3>
+                    <h3>Ek Kardiyo Ekle</h3>
                     <span class="badge-pill orange-pill">Eğimli Yürüyüş</span>
                 </div>
                 <div class="cardio-controls">
@@ -97,7 +97,7 @@
             </div>
         </section>
 
-        <!-- 2. ANTRENMAN -->
+        <!-- 2. GÜNÜN DETAYLI, ADIM ADIM ANTRENMANI -->
         <section id="tab-workout" class="tab-content">
             <div class="card timer-card">
                 <div class="timer-top">
@@ -115,14 +115,17 @@
 
             <div class="card">
                 <div class="card-head">
-                    <h3>Antrenman</h3>
+                    <div>
+                        <h3 id="workout-day-title" style="margin-bottom:2px; color:var(--text);">Bugünün Planı</h3>
+                        <span class="muted-small" id="workout-day-sub">Adım adım takip</span>
+                    </div>
                     <span id="workout-progress-text" class="badge-pill">0 / 0</span>
                 </div>
-                <div class="day-switcher">
-                    <button class="day-btn active" id="btn-upper" onclick="selectWorkout('upper')">Üst Vücut</button>
-                    <button class="day-btn" id="btn-lower" onclick="selectWorkout('lower')">Alt Vücut</button>
+                <div id="back-to-today-wrap" style="display:none; margin-top:10px;">
+                    <button class="btn-ghost-sm" style="color:var(--accent); padding-left:0;"
+                        onclick="goToTodayWorkout()">← Bugünün programına dön</button>
                 </div>
-                <div id="workout-list"></div>
+                <div id="workout-steps" style="margin-top:14px;"></div>
             </div>
         </section>
 
@@ -133,6 +136,8 @@
                     <h3>26 Aralık – 26 Ocak</h3>
                     <span class="badge-pill">32 Gün</span>
                 </div>
+                <p class="muted-small" style="margin:6px 0 12px;">Bir güne dokunarak o günün adım adım planını
+                    açabilirsin.</p>
                 <div id="schedule-list"></div>
             </div>
         </section>

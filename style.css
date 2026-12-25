@@ -27,7 +27,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Canlı Arka Plan Işıkları */
 .bg-glow {
     position: fixed;
     width: 280px;
@@ -230,7 +229,7 @@ body {
 }
 
 .card h3 {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     color: var(--muted);
     font-weight: 600;
     margin-bottom: 10px;
@@ -247,6 +246,7 @@ body {
     background: var(--accent-soft);
     padding: 5px 10px;
     border-radius: 99px;
+    white-space: nowrap;
 }
 
 .orange-pill {
@@ -296,7 +296,7 @@ button:active {
     background: transparent;
     color: var(--muted);
     padding: 4px 8px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
 }
 
 /* Kardiyo */
@@ -401,42 +401,33 @@ button:active {
     color: var(--muted);
 }
 
-/* Antrenman Kartları & Alet Görselleri */
-.day-switcher {
-    display: flex;
-    gap: 6px;
-    margin: 12px 0 14px;
-    background: var(--card-solid);
-    padding: 4px;
-    border-radius: 14px;
-}
-
-.day-btn {
-    flex: 1;
-    padding: 9px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 0.88rem;
-    border-radius: 10px;
-}
-
-.day-btn.active {
-    background: var(--accent);
-    color: #032217;
-}
-
+/* Adım Adım Antrenman Kartları */
 .exercise-card,
 .guide-card {
     background: var(--card-solid);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 13px;
+    padding: 14px;
     margin-bottom: 11px;
 }
 
 .exercise-card.done {
     border-color: rgba(0, 230, 153, 0.5);
     background: rgba(0, 230, 153, 0.06);
+}
+
+.step-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.step-badge.orange {
+    color: var(--accent-orange);
 }
 
 .ex-main {
@@ -458,9 +449,14 @@ button:active {
     color: var(--accent);
 }
 
+.machine-thumb.orange {
+    color: var(--accent-orange);
+    border-color: rgba(255, 122, 61, 0.25);
+}
+
 .machine-thumb svg {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
 }
 
 .ex-info {
@@ -476,6 +472,7 @@ button:active {
     font-size: 0.78rem;
     color: var(--muted);
     margin-top: 2px;
+    line-height: 1.35;
 }
 
 .ex-kcal {
@@ -492,11 +489,20 @@ button:active {
     flex-shrink: 0;
 }
 
+.step-howto {
+    font-size: 0.79rem;
+    color: var(--muted);
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    line-height: 1.4;
+}
+
 .exercise-inputs {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 10px;
+    margin-top: 9px;
     padding-top: 9px;
     border-top: 1px solid var(--border);
     font-size: 0.8rem;
@@ -553,11 +559,12 @@ button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 12px;
-    border-radius: 12px;
+    padding: 11px 12px;
+    border-radius: 14px;
     background: var(--card-solid);
     margin-bottom: 8px;
     border: 1px solid var(--border);
+    cursor: pointer;
 }
 
 .schedule-row.today {
